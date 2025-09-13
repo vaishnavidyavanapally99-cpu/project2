@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Assistant</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 420px;
+      max-width: 95%;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .header {
+      background: #2d89ef;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .chat-box {
+      height: 400px;
+      overflow-y: auto;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      background: #f4f4f9;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 15px;
+      max-width: 75%;
+      font-size: 15px;
+      line-height: 1.4;
+      animation: slideUp 0.4s ease-in-out;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: #2d89ef;
+      color: #fff;
+      border-bottom-right-radius: 0;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: #e1e1e6;
+      color: #333;
+      border-bottom-left-radius: 0;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .chat-input button {
+      background: #2d89ef;
+      color: #fff;
+      border: none;
+      padding: 0 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .chat-input button:hover {
+      background: #1b5fbd;
+    }
+
+    .quick-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      background: #fafafa;
+      border-top: 1px solid #eee;
+    }
+
+    .quick-buttons button {
+      flex: 1;
+      min-width: 48%;
+      background: #00b894;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .quick-buttons button:hover {
+      background: #019374;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">🎓 Smart Campus Assistant</div>
+
+    <div class="chat-box" id="chatBox">
+      <div class="message bot">Hello 👋! I am your Campus Assistant. You can ask me about schedules, library, dining, or facilities.</div>
+    </div>
+
+    <div class="quick-buttons">
+      <button onclick="sendQuick('schedule')">📅 Schedule</button>
+      <button onclick="sendQuick('library')">📚 Library</button>
+      <button onclick="sendQuick('dining')">🍴 Dining</button>
+      <button onclick="sendQuick('facilities')">🏢 Facilities</button>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Type your question...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const text = input.value.trim();
+      if (!text) return;
+      addMessage(text, "user");
+      input.value = "";
+
+      setTimeout(() => {
+        addMessage(getBotResponse(text.toLowerCase()), "bot");
+      }, 600);
+    }
+
+    function sendQuick(query) {
+      addMessage(query, "user");
+      setTimeout(() => {
+        addMessage(getBotResponse(query), "bot");
+      }, 500);
+    }
+
+    function addMessage(text, sender) {
+      const msg = document.createElement("div");
+      msg.className = "message " + sender;
+      msg.innerText = text;
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getBotResponse(input) {
+      if (input.includes("schedule")) return "📅 The class schedule is posted on the campus portal under 'Timetable'.";
+      if (input.includes("library")) return "📚 The library is open 8 AM - 8 PM (Mon-Sat).";
+      if (input.includes("dining")) return "🍴 Dining hours: Breakfast 7–9 AM, Lunch 12–2 PM, Dinner 7–9 PM.";
+      if (input.includes("facilities")) return "🏢 Campus facilities include: Computer labs, Sports complex, Gym, and Study Halls.";
+      if (input.includes("admin")) return "🗂️ Administrative office timings: Mon–Fri, 10 AM – 4 PM.";
+      return "🤖 Sorry, I don’t have info on that. Try asking about schedules, library, dining, or facilities.";
+    }
+  </script>
+</body>
+</html>
